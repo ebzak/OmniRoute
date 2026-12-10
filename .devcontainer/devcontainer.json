@@ -2,13 +2,13 @@
   "name": "OmniRoute gateway",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "postCreateCommand": "npm install -g omniroute",
-  "postStartCommand": "nohup omniroute > /tmp/omniroute.log 2>&1 &",
+  "postStartCommand": "pgrep -f omniroute >/dev/null 2>&1 || (nohup omniroute >/tmp/omniroute.log 2>&1 &)",
   "forwardPorts": [20128],
   "portsAttributes": {
     "20128": {
       "label": "OmniRoute",
-      "visibility": "private",
-      "onAutoForward": "notify"
+      "visibility": "public",
+      "onAutoForward": "openBrowser"
     }
   }
 }
